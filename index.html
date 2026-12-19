@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>น้องหมูอ้อนแฟน 🐷💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #fff0f5;
+      --bg-2: #ffe4ec;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --pink-light: #ffe4ec;
+      --pink-main: #ffb3c6;
+      --pink-dark: #ff8fab;
+      --strawberry: #fb6f92;
+      --strawberry-deep: #e84f68;
+      --choco-text: #5d4037;
+      --choco-light: #8d6e63;
+      --mint: #c8f4de;
+      --mint-deep: #166534;
+      --peach: #ffd1ba;
+      --cream: #fff9f0;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --shadow-soft: 0 12px 30px rgba(251, 111, 146, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Mali', 'Noto Sans Thai', 'Leelawadee UI', Tahoma, sans-serif;
+      color: var(--choco-text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, #ffffff 0%, transparent 35%),
+        radial-gradient(circle at 85% 20%, #fff3d6 0%, transparent 30%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 55%, #ffdbe6 100%);
+      padding: 14px 12px 36px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ของตกแต่งลอยพื้นหลัง */
+    .floaters {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -40px;
+      font-size: 1.3rem;
+      opacity: 0.32;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.35; }
+      85% { opacity: 0.3; }
+      100% { transform: translateY(-112vh) rotate(24deg); opacity: 0; }
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ส่วนหัว + ต้อนรับ & ปุ่มเสียง */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 2.5px solid var(--pink-main);
+      border-radius: 99px;
+      padding: 7px 10px 7px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .name-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .name-badge-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--strawberry-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-pill-btn {
+      border: 2px solid var(--pink-main);
+      background: var(--pink-light);
+      color: var(--strawberry-deep);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .icon-pill-btn:active { transform: scale(0.92); }
+
+    /* หลอดความรัก */
+    .love-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--pink-main);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .love-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--strawberry-deep);
+    }
+
+    .love-track {
+      height: 16px;
+      background: #ffe4ec;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 2px solid var(--pink-main);
+    }
+
+    .love-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #ff8fab, #fb6f92, #ffd166);
+      border-radius: 99px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* แถบแท็บ */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 6px;
+      border-radius: 20px;
+      border: 2px solid var(--pink-main);
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      padding: 9px 4px;
+      background: transparent;
+      color: var(--choco-light);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, #ff8fab, #fb6f92);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(232, 79, 104, 0.3);
+    }
+
+    /* การ์ดเนื้อหา */
+    .card {
+      background: var(--card-bg);
+      border: 3px solid var(--pink-main);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ปุ่ม 3D น่ารักๆ */
+    .btn-3d {
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      user-select: none;
+    }
+
+    .btn-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12) !important; }
+
+    .btn-pink {
+      background: #ffe4ec;
+      color: var(--strawberry-deep);
+      border-color: var(--pink-dark);
+      box-shadow: 0 4px 0 var(--pink-dark);
+    }
+
+    .btn-berry {
+      background: linear-gradient(180deg, #ff8fab, #fb6f92);
+      color: #ffffff;
+      border-color: var(--strawberry-deep);
+      box-shadow: 0 4px 0 var(--strawberry-deep);
+    }
+
+    .btn-mint {
+      background: #d8f5e5;
+      color: var(--mint-deep);
+      border-color: #6ee7b7;
+      box-shadow: 0 4px 0 #4ade80;
+    }
+
+    .btn-peach {
+      background: #ffe5d4;
+      color: #9a3412;
+      border-color: #fdba74;
+      box-shadow: 0 4px 0 #fb923c;
+    }
+
+    /* ================= แท็บ 1: อ้อนน้องหมู ================= */
+    .pig-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #fff9fb;
+      border: 2.5px solid var(--pink-dark);
+      border-radius: 20px;
+      padding: 12px 14px;
+      width: 100%;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--choco-text);
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 16px;
+      height: 16px;
+      background: #fff9fb;
+      border-right: 2.5px solid var(--pink-dark);
+      border-bottom: 2.5px solid var(--pink-dark);
+    }
+
+    .pig-stage {
+      position: relative;
+      width: 210px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pig-wrapper {
+      width: 192px;
+      height: 192px;
+      animation: pigIdle 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 12px 16px rgba(251, 111, 146, 0.25));
+      transition: transform 0.15s ease;
+    }
+
+    .pig-wrapper.bounce { animation: pigBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .pig-wrapper.pout { animation: pigPout 1.4s ease-in-out infinite; }
+
+    @keyframes pigIdle {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.02); }
+    }
+
+    @keyframes pigBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.16, 0.88) translateY(4px); }
+      70% { transform: scale(0.95, 1.08) translateY(-10px); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes pigPout {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(2px); }
+    }
+
+    .love-crown {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      font-size: 2.5rem;
+      pointer-events: none;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 4;
+    }
+
+    .love-crown.show { transform: translateX(-50%) scale(1) rotate(-6deg); }
+
+    .fly-snack {
+      position: absolute;
+      font-size: 2.2rem;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 6;
+    }
+
+    .fly-snack.go { animation: snackFly 0.65s ease-in forwards; }
+
+    @keyframes snackFly {
+      0% { opacity: 1; transform: translate(-80px, 75px) scale(1.1) rotate(-18deg); }
+      75% { opacity: 1; transform: translate(0, 12px) scale(0.9) rotate(10deg); }
+      100% { opacity: 0; transform: translate(0, 8px) scale(0.2); }
+    }
+
+    .tap-hint {
+      font-size: 0.78rem;
+      color: var(--choco-light);
+      margin-top: -6px;
+    }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      width: 100%;
+    }
+
+    .care-grid .btn-3d { padding: 11px 8px; font-size: 0.88rem; }
+
+    .copy-quote-btn { width: 100%; padding: 10px; font-size: 0.86rem; }
+
+    /* ================= แท็บ 2: ถามวัดใจ ================= */
+    .quiz-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .quiz-selector {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .quiz-select-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 2px solid var(--pink-main);
+      background: #ffffff;
+      color: var(--choco-light);
+      border-radius: 99px;
+      padding: 5px 11px;
+      cursor: pointer;
+    }
+
+    .quiz-select-btn.active {
+      background: var(--pink-light);
+      border-color: var(--strawberry);
+      color: var(--strawberry-deep);
+    }
+
+    .quiz-question {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--strawberry-deep);
+      line-height: 1.4;
+      padding: 6px 4px;
+    }
+
+    .quiz-arena {
+      position: relative;
+      width: 100%;
+      height: 196px;
+      background: linear-gradient(180deg, #fff9fb, #ffeef4);
+      border: 2.5px dashed var(--pink-dark);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .quiz-yes-btn {
+      padding: 12px 22px;
+      font-size: 1rem;
+      z-index: 2;
+    }
+
+    .quiz-no-btn {
+      padding: 11px 18px;
+      font-size: 0.92rem;
+      z-index: 3;
+      white-space: nowrap;
+      transition: left 0.16s ease, top 0.16s ease;
+    }
+
+    .quiz-no-btn.runaway { position: absolute; }
+
+    .quiz-result {
+      display: none;
+      width: 100%;
+      background: #fff5f8;
+      border: 2px solid var(--pink-dark);
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--strawberry-deep);
+      animation: popIn 0.35s ease;
+    }
+
+    .quiz-result.show { display: block; }
+
+    /* ================= แท็บ 3: วงล้อสุ่มคูปองอ้อน & กาชา ================= */
+    .wheel-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wheel-header-title { text-align: center; }
+    .wheel-header-title h2 { font-size: 1.2rem; color: var(--strawberry-deep); margin-bottom: 2px; }
+    .wheel-header-title p { font-size: 0.84rem; color: var(--choco-light); }
+
+    .wheel-stage {
+      position: relative;
+      width: min(320px, 84vw);
+      height: min(320px, 84vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 4px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      width: 38px;
+      height: 44px;
+      transform-origin: 50% 8px;
+      filter: drop-shadow(0 4px 6px rgba(232, 79, 104, 0.35));
+      pointer-events: none;
+    }
+
+    .wheel-pointer.ticking { animation: pointerTick 0.11s ease; }
+
+    @keyframes pointerTick {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      40% { transform: translateX(-50%) rotate(-18deg); }
+      100% { transform: translateX(-50%) rotate(0deg); }
+    }
+
+    #coupon-wheel-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      filter: drop-shadow(0 10px 22px rgba(255, 107, 129, 0.25));
+    }
+
+    .wheel-center-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      background: linear-gradient(145deg, #ff8fab, #fb6f92);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+      cursor: pointer;
+      z-index: 5;
+      box-shadow: 0 6px 16px rgba(232, 79, 104, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .wheel-center-btn:hover:not(:disabled) { transform: translate(-50%, -50%) scale(1.06); }
+    .wheel-center-btn:active:not(:disabled) { transform: translate(-50%, -50%) scale(0.95); }
+
+    .wheel-center-btn:disabled {
+      background: linear-gradient(145deg, #e2e8f0, #cbd5e1);
+      color: #64748b;
+      box-shadow: 0 4px 10px rgba(100, 116, 139, 0.2);
+      cursor: not-allowed;
+    }
+
+    .wheel-center-btn .hub-emoji { font-size: 1.4rem; margin-bottom: 1px; }
+
+    .spin-cta-btn { width: 100%; padding: 13px 16px; font-size: 1.02rem; }
+
+    .spin-cta-btn:disabled {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #64748b;
+      box-shadow: 0 4px 0 #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    /* การ์ด Cooldown 14 วัน */
+    .cooldown-card {
+      width: 100%;
+      background: linear-gradient(145deg, #fff5f8, #ffe9f0);
+      border: 2.5px dashed var(--pink-dark);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      display: none;
+    }
+
+    .cooldown-card.show { display: block; animation: popIn 0.35s ease; }
+
+    .cooldown-timer {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--strawberry-deep);
+      background: #ffffff;
+      border: 2px solid var(--pink-main);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin: 8px 0 6px;
+    }
+
+    .cooldown-next-date { font-size: 0.8rem; color: var(--choco-light); margin-bottom: 8px; }
+
+    /* ตารางอัตราออก & กระเป๋าคูปอง */
+    .sub-card-box {
+      width: 100%;
+      background: #fff9fb;
+      border: 2px solid var(--pink-main);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 4px;
+    }
+
+    .sub-card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--strawberry-deep);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rates-list, .wallet-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .rate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-light);
+      border-radius: 12px;
+      padding: 7px 9px;
+      font-size: 0.82rem;
+    }
+
+    .rate-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+
+    .rate-name {
+      font-weight: 700;
+      color: var(--choco-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rate-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .rate-chance { font-weight: 700; color: var(--strawberry-deep); min-width: 34px; text-align: right; }
+
+    .tier-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+    }
+
+    .tier-SSR { background: linear-gradient(90deg, #ffd166, #ff9f1c, #ff6b81); color: #ffffff; box-shadow: 0 2px 6px rgba(255, 159, 28, 0.35); }
+    .tier-SR { background: linear-gradient(90deg, #c084fc, #9333ea); color: #ffffff; }
+    .tier-R { background: linear-gradient(90deg, #fb7185, #f97316); color: #ffffff; }
+    .tier-N { background: linear-gradient(90deg, #7dd3fc, #f472b6); color: #ffffff; }
+
+    .wallet-empty { text-align: center; font-size: 0.84rem; color: var(--choco-light); padding: 12px 6px; }
+
+    .wallet-item {
+      background: #ffffff;
+      border: 2px solid var(--pink-main);
+      border-radius: 14px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .wallet-item-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .wallet-item-title { font-weight: 700; font-size: 0.9rem; color: var(--choco-text); display: flex; align-items: center; gap: 5px; }
+
+    .wallet-item-meta {
+      font-size: 0.74rem;
+      color: var(--choco-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-pill { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+    .status-pill.ready { background: #d8f5e5; color: #166534; }
+    .status-pill.used { background: #ffe4ec; color: var(--strawberry-deep); }
+
+    .wallet-open-btn {
+      font-family: inherit;
+      background: var(--pink-light);
+      border: 1.5px solid var(--pink-dark);
+      color: var(--strawberry-deep);
+      border-radius: 99px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .dev-reset-link {
+      font-family: inherit;
+      margin-top: 4px;
+      background: none;
+      border: none;
+      color: #b0989d;
+      font-size: 0.74rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* ================= Pop-up ตั๋วคูปองพร้อมแคปหน้าจอ ================= */
+    .ticket-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(65, 38, 44, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px;
+      z-index: 9500;
+      overflow-y: auto;
+    }
+
+    .ticket-modal-backdrop.open { display: flex; animation: fadeIn 0.25s ease; }
+    .ticket-modal-backdrop.screenshot-mode { background: #fff0f5; padding: 18px 12px; }
+    .ticket-modal-backdrop.screenshot-mode .ticket-actions { display: none !important; }
+
+    .screenshot-tap-hint {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(93, 64, 55, 0.88);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: 9600;
+      white-space: nowrap;
+    }
+
+    .screenshot-tap-hint.visible { opacity: 1; }
+
+    .ticket-wrapper {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: auto 0;
+    }
+
+    .gift-ticket {
+      position: relative;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 18px 16px 16px;
+      border: 4px solid #ff8fab;
+      box-shadow: 0 18px 40px rgba(232, 79, 104, 0.32);
+      text-align: center;
+      overflow: hidden;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-ticket.tier-bg-SSR { background: linear-gradient(165deg, #fffdf2 0%, #fff3c4 45%, #ffe4ec 100%); border-color: #f59e0b; box-shadow: 0 0 0 3px #ffe599, 0 18px 44px rgba(245, 158, 11, 0.4); }
+    .gift-ticket.tier-bg-SR { background: linear-gradient(165deg, #fcf8ff 0%, #f0e3ff 55%, #ffebf2 100%); border-color: #a855f7; }
+    .gift-ticket.tier-bg-R { background: linear-gradient(165deg, #fff9f5 0%, #ffe4d6 55%, #ffebf0 100%); border-color: #fb7185; }
+    .gift-ticket.tier-bg-N { background: linear-gradient(165deg, #f8fcff 0%, #e6f3ff 50%, #ffebf2 100%); border-color: #ff8fab; }
+
+    .gift-ticket::before,
+    .gift-ticket::after {
+      content: '';
+      position: absolute;
+      top: 52%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(65, 38, 44, 0.72);
+      transform: translateY(-50%);
+    }
+
+    .ticket-modal-backdrop.screenshot-mode .gift-ticket::before,
+    .ticket-modal-backdrop.screenshot-mode .gift-ticket::after { background: #fff0f5; }
+
+    .gift-ticket::before { left: -13px; }
+    .gift-ticket::after { right: -13px; }
+
+    .ticket-banner { font-size: 1.05rem; font-weight: 700; color: var(--strawberry-deep); }
+    .ticket-for { font-size: 0.9rem; font-weight: 600; color: var(--choco-text); margin-bottom: 10px; }
+
+    .ticket-rarity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ticket-stars { font-size: 1.05rem; color: #f59e0b; letter-spacing: 2px; margin-bottom: 6px; }
+
+    .ticket-mascot {
+      position: relative;
+      width: 112px;
+      height: 102px;
+      margin: 2px auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ticket-mascot svg { width: 100px; height: 100px; }
+
+    .ticket-mascot-emoji {
+      position: absolute;
+      right: -2px;
+      bottom: 0;
+      font-size: 2.1rem;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+    }
+
+    .ticket-title { font-size: 1.42rem; font-weight: 700; color: var(--strawberry-deep); line-height: 1.3; margin-bottom: 10px; }
+
+    .ticket-divider { border: none; border-top: 2px dashed rgba(255, 141, 161, 0.7); margin: 8px 0 12px; }
+
+    .ticket-detail-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(255, 141, 161, 0.45);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: left;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ticket-detail-row { display: flex; gap: 6px; align-items: flex-start; }
+    .ticket-detail-label { font-weight: 700; color: var(--strawberry-deep); white-space: nowrap; }
+    .ticket-detail-val { color: var(--choco-text); font-weight: 500; }
+
+    .ticket-screenshot-strip {
+      margin-top: 11px;
+      background: rgba(255, 228, 236, 0.92);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--strawberry-deep);
+      border: 1.5px dashed var(--pink-dark);
+    }
+
+    .ticket-used-stamp {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-14deg) scale(0);
+      border: 4px solid #e84f68;
+      color: #e84f68;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 8px 18px;
+      border-radius: 14px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 8;
+      box-shadow: 0 6px 18px rgba(232, 79, 104, 0.3);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-ticket.is-used .ticket-used-stamp { transform: translate(-50%, -50%) rotate(-14deg) scale(1); }
+
+    .ticket-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .ticket-actions .btn-3d { font-size: 0.84rem; padding: 10px 8px; }
+
+    /* Modal ทั่วไป */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(93, 64, 55, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9400;
+    }
+
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border: 3px solid var(--pink-dark);
+      border-radius: 24px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(93, 64, 55, 0.25);
+      animation: popIn 0.3s ease;
+    }
+
+    .modal-title { font-size: 1.12rem; font-weight: 700; color: var(--strawberry-deep); margin-bottom: 8px; }
+    .modal-actions { display: flex; gap: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(93, 64, 55, 0.94);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 99px;
+      z-index: 9800;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* อนุภาคหัวใจ */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9900;
+      font-size: 1.4rem;
+      animation: burstMove 0.9s ease-out forwards;
+    }
+
+    @keyframes burstMove {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floaters" id="floaters"></div>
+
+  <div class="app-container">
+    <!-- แถบบน: ต้อนรับ & เสียง -->
+    <header class="top-bar">
+      <div class="name-badge-wrap">
+        <span>🐷</span>
+        <span class="name-badge-text">ยินดีต้อนรับคุณหมูเบวว</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-pill-btn" id="btn-sound" type="button">🔊 เสียง</button>
+      </div>
+    </header>
+
+    <!-- หลอดความรัก -->
+    <div class="love-card">
+      <div class="love-header">
+        <span>💖 หลอดความรักของน้องหมู</span>
+        <span id="love-text">20%</span>
+      </div>
+      <div class="love-track">
+        <div class="love-fill" id="love-fill"></div>
+      </div>
+    </div>
+
+    <!-- เมนูแท็บ 3 แท็บ -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-pig" type="button">🐷 อ้อนน้องหมู</button>
+      <button class="tab-btn" data-tab="tab-quiz" type="button">💌 ถามวัดใจ</button>
+      <button class="tab-btn" data-tab="tab-coupons" type="button">🎡 คูปองอ้อน</button>
+    </nav>
+
+    <!-- ================= แท็บ 1: อ้อนน้องหมู ================= -->
+    <section id="tab-pig" class="tab-panel card active">
+      <div class="pig-section">
+        <div class="speech-bubble" id="speech-text">อู๊ดๆ~ แตะพุงน้องหมูเพื่อฟังคำอ้อนหน่อยนะงับ 💕</div>
+
+        <div class="pig-stage" id="pig-stage">
+          <div class="love-crown" id="love-crown">👑</div>
+          <div class="fly-snack" id="fly-snack">🍰</div>
+          <div class="pig-wrapper" id="pig-wrapper">
+            <svg id="pig-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- หูซ้าย-ขวา -->
+              <path d="M62 90 C34 60, 42 32, 72 45 C82 49, 88 64, 83 78 Z" fill="#FFC2D1" stroke="#FF8DA1" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M64 81 C49 63, 52 47, 69 54 C74 56, 77 65, 74 74 Z" fill="#FF9EB5"/>
+              <path d="M158 90 C186 60, 178 32, 148 45 C138 49, 132 64, 137 78 Z" fill="#FFC2D1" stroke="#FF8DA1" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M156 81 C171 63, 168 47, 151 54 C146 56, 143 65, 146 74 Z" fill="#FF9EB5"/>
+              <!-- ตัวหมูอ้วนกลม -->
+              <ellipse cx="110" cy="130" rx="76" ry="66" fill="#FFD1DC" stroke="#FF8DA1" stroke-width="5"/>
+              <!-- แก้มชมพู -->
+              <ellipse cx="62" cy="132" rx="14" ry="8.5" fill="#FF6B81" opacity="0.65"/>
+              <ellipse cx="158" cy="132" rx="14" ry="8.5" fill="#FF6B81" opacity="0.65"/>
+              <!-- ตา (โหมดปกติ) -->
+              <g id="eyes-normal">
+                <circle cx="80" cy="108" r="9.5" fill="#5D4037"/>
+                <circle cx="77" cy="104" r="3.6" fill="#FFFFFF"/>
+                <circle cx="140" cy="108" r="9.5" fill="#5D4037"/>
+                <circle cx="137" cy="104" r="3.6" fill="#FFFFFF"/>
+              </g>
+              <!-- ตา (โหมดงอน) -->
+              <g id="eyes-pout" style="display:none;">
+                <path d="M68 103 L90 112" stroke="#5D4037" stroke-width="5" stroke-linecap="round"/>
+                <path d="M152 103 L130 112" stroke="#5D4037" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="81" cy="113" r="6" fill="#5D4037"/>
+                <circle cx="139" cy="113" r="6" fill="#5D4037"/>
+              </g>
+              <!-- จมูกหมู -->
+              <ellipse cx="110" cy="132" rx="27" ry="19" fill="#FF9EB5" stroke="#FF6B81" stroke-width="4"/>
+              <ellipse cx="100" cy="132" rx="4.5" ry="6.5" fill="#D94862"/>
+              <ellipse cx="120" cy="132" rx="4.5" ry="6.5" fill="#D94862"/>
+              <!-- ปาก -->
+              <path id="mouth-normal" d="M98 158 Q110 168 122 158" fill="none" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
+              <path id="mouth-pout" d="M98 164 Q110 155 122 164" fill="none" stroke="#5D4037" stroke-width="4" stroke-linecap="round" style="display:none;"/>
+              <!-- มือเล็กๆ -->
+              <ellipse cx="52" cy="164" rx="14" ry="11" fill="#FFC2D1" stroke="#FF8DA1" stroke-width="4"/>
+              <ellipse cx="168" cy="164" rx="14" ry="11" fill="#FFC2D1" stroke="#FF8DA1" stroke-width="4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="tap-hint">👆 จิ้มตัวน้องหมูได้เลยงับ</div>
+
+        <div class="care-grid">
+          <button class="btn-3d btn-peach" id="btn-feed" type="button">🍰 ป้อนขนม (+12%)</button>
+          <button class="btn-3d btn-pink" id="btn-hug" type="button">🫂 กอดน้องหมู (+15%)</button>
+          <button class="btn-3d btn-mint" id="btn-kiss" type="button">💋 จุ๊บแก้ม (+12%)</button>
+          <button class="btn-3d btn-berry" id="btn-pout" type="button">🥺 โหมดงอน</button>
+        </div>
+
+        <button class="btn-3d btn-pink copy-quote-btn" id="btn-copy-quote" type="button">
+          📋 คัดลอกคำอ้อนส่งให้แฟน
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= แท็บ 2: ถามวัดใจ ================= -->
+    <section id="tab-quiz" class="tab-panel card">
+      <div class="quiz-section">
+        <div class="quiz-selector">
+          <button class="quiz-select-btn active" data-q="0" type="button">คำถาม 1</button>
+          <button class="quiz-select-btn" data-q="1" type="button">คำถาม 2</button>
+          <button class="quiz-select-btn" data-q="2" type="button">คำถาม 3</button>
+        </div>
+
+        <div class="quiz-question" id="quiz-question">คุณหมูเบวว รักเค้ามั้ยงับ? 🥺</div>
+
+        <div class="quiz-arena" id="quiz-arena">
+          <button class="btn-3d btn-berry quiz-yes-btn" id="btn-quiz-yes" type="button">รักที่สุดเลย 💖</button>
+          <button class="btn-3d btn-pink quiz-no-btn" id="btn-quiz-no" type="button">ไม่รัก 😜</button>
+        </div>
+
+        <div class="quiz-result" id="quiz-result">เย้! รักที่สุดเหมือนกันงับ 🐷💕</div>
+      </div>
+    </section>
+
+    <!-- ================= แท็บ 3: คูปองอ้อน (วงล้อสุ่มกาชา 14 วัน) ================= -->
+    <section id="tab-coupons" class="tab-panel card">
+      <div class="wheel-section">
+        <div class="wheel-header-title">
+          <h2>🎡 วงล้อสุ่มคูปองอ้อน</h2>
+          <p>สุ่มได้ 1 ครั้ง ทุกๆ 2 สัปดาห์ (14 วัน) • ลุ้นรับ SSR ตามใจ 1 วัน! 👑</p>
+        </div>
+
+        <div class="wheel-stage">
+          <svg class="wheel-pointer" id="wheel-pointer" viewBox="0 0 40 46" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 44 L4 12 C2 6, 8 2, 20 2 C32 2, 38 6, 36 12 Z" fill="#FB6F92" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="20" cy="13" r="5" fill="#FFE599"/>
+          </svg>
+          <canvas id="coupon-wheel-canvas"></canvas>
+          <button class="wheel-center-btn" id="wheel-center-btn" type="button">
+            <span class="hub-emoji" id="hub-emoji">🐷</span>
+            <span id="hub-text">หมุนเลย!</span>
+          </button>
+        </div>
+
+        <button class="btn-3d btn-berry spin-cta-btn" id="btn-spin-wheel" type="button">
+          🎰 หมุนวงล้อสุ่มคูปองเลย!
+        </button>
+
+        <div class="cooldown-card" id="cooldown-card">
+          <div style="font-weight:700; color:var(--strawberry-deep); font-size:0.95rem;">
+            ⏳ รออีกนิดนะงับ คูปองใบพิเศษกำลังชาร์จพลัง 💕
+          </div>
+          <div class="cooldown-timer" id="cooldown-timer">อีก 14 วัน 00 ชม. 00 นาที 00 วิ</div>
+          <div class="cooldown-next-date" id="cooldown-next-date">สุ่มได้อีกครั้ง: -</div>
+          <button class="btn-3d btn-pink" id="btn-open-latest" type="button" style="width:100%; font-size:0.88rem; padding:9px;">
+            🎟️ เปิดดูตั๋วล่าสุด / แคปหน้าจอ
+          </button>
+        </div>
+
+        <div class="sub-card-box">
+          <div class="sub-card-title">
+            <span>✨ ระดับความหายาก &amp; โอกาสออก</span>
+            <span style="font-size:0.76rem; color:var(--choco-light);">รวม 100%</span>
+          </div>
+          <div class="rates-list" id="rates-list"></div>
+        </div>
+
+        <div class="sub-card-box">
+          <div class="sub-card-title">
+            <span>👛 กระเป๋าคูปองของฉัน</span>
+            <span id="wallet-count" style="font-size:0.76rem; color:var(--choco-light);">0 ใบ</span>
+          </div>
+          <div class="wallet-list" id="wallet-list">
+            <div class="wallet-empty">ยังไม่มีคูปองในกระเป๋าเลย ลองหมุนวงล้อด้านบนดูสิงับ 🐷</div>
+          </div>
+        </div>
+
+        <button class="dev-reset-link" id="btn-dev-reset-spin" type="button">
+          🛠️ รีเซ็ตสิทธิ์สุ่ม (สำหรับทดสอบ)
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pop-up ตั๋วคูปองพร้อมแคปหน้าจอ -->
+  <div class="ticket-modal-backdrop" id="ticket-modal">
+    <div class="ticket-wrapper">
+      <div class="gift-ticket" id="gift-ticket-card">
+        <div class="ticket-banner">🎉 ยินดีด้วยนะงับ!</div>
+        <div class="ticket-for" id="ticket-for-text">คูปองสำหรับ: คุณหมูเบวว 💖</div>
+
+        <div>
+          <span class="ticket-rarity-pill tier-SSR" id="ticket-rarity-pill">👑 SSR • ตำนาน (โอกาสออก 3%)</span>
+        </div>
+        <div class="ticket-stars" id="ticket-stars">★★★★★</div>
+
+        <div class="ticket-mascot">
+          <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <path d="M62 90 C36 62, 42 36, 70 46 C80 50, 86 64, 82 78 Z" fill="#FFC2D1" stroke="#FF8DA1" stroke-width="4"/>
+            <path d="M158 90 C184 62, 178 36, 150 46 C140 50, 134 64, 138 78 Z" fill="#FFC2D1" stroke="#FF8DA1" stroke-width="4"/>
+            <ellipse cx="110" cy="130" rx="74" ry="64" fill="#FFD1DC" stroke="#FF8DA1" stroke-width="4"/>
+            <ellipse cx="64" cy="132" rx="13" ry="8" fill="#FF6B81" opacity="0.7"/>
+            <ellipse cx="156" cy="132" rx="13" ry="8" fill="#FF6B81" opacity="0.7"/>
+            <circle cx="80" cy="108" r="9" fill="#5D4037"/>
+            <circle cx="77" cy="104" r="3.5" fill="#FFFFFF"/>
+            <circle cx="140" cy="108" r="9" fill="#5D4037"/>
+            <circle cx="137" cy="104" r="3.5" fill="#FFFFFF"/>
+            <ellipse cx="110" cy="132" rx="26" ry="18" fill="#FF9EB5" stroke="#FF6B81" stroke-width="3.5"/>
+            <ellipse cx="100" cy="132" rx="4.5" ry="6.5" fill="#D94862"/>
+            <ellipse cx="120" cy="132" rx="4.5" ry="6.5" fill="#D94862"/>
+            <path d="M100 156 Q110 165 120 156" fill="none" stroke="#5D4037" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          <span class="ticket-mascot-emoji" id="ticket-mascot-emoji">👑</span>
+        </div>
+
+        <div class="ticket-title" id="ticket-title">คูปองตามใจ 1 วัน</div>
+        <hr class="ticket-divider" />
+
+        <div class="ticket-detail-box">
+          <div class="ticket-detail-row">
+            <span class="ticket-detail-label">✨ รายละเอียด:</span>
+            <span class="ticket-detail-val" id="ticket-detail">-</span>
+          </div>
+          <div class="ticket-detail-row">
+            <span class="ticket-detail-label">📝 เงื่อนไข:</span>
+            <span class="ticket-detail-val" id="ticket-conditions">-</span>
+          </div>
+          <div class="ticket-detail-row">
+            <span class="ticket-detail-label">📅 วันที่สุ่มได้:</span>
+            <span class="ticket-detail-val" id="ticket-won-date">-</span>
+          </div>
+          <div class="ticket-detail-row">
+            <span class="ticket-detail-label">⏳ ใช้ได้ถึง:</span>
+            <span class="ticket-detail-val" id="ticket-expire-date">-</span>
+          </div>
+          <div class="ticket-detail-row">
+            <span class="ticket-detail-label">🔢 รหัสคูปอง:</span>
+            <span class="ticket-detail-val" id="ticket-serial" style="font-weight:700;">-</span>
+          </div>
+          <div class="ticket-detail-row">
+            <span class="ticket-detail-label">🏷️ สถานะ:</span>
+            <span class="ticket-detail-val" id="ticket-status" style="font-weight:700;">✅ พร้อมใช้งาน</span>
+          </div>
+        </div>
+
+        <div class="ticket-screenshot-strip">
+          📸 แคปหน้าจอนี้ส่งให้แฟนเพื่อรับสิทธิ์นะงับ 🐷💕
+        </div>
+
+        <div class="ticket-used-stamp">ใช้แล้วนะงับ 🐷</div>
+      </div>
+
+      <div class="ticket-actions" id="ticket-actions">
+        <button class="btn-3d btn-peach" id="btn-screenshot-mode" type="button">📸 โหมดแคปหน้าจอ</button>
+        <button class="btn-3d btn-mint" id="btn-download-png" type="button">💾 บันทึกเป็นรูป (PNG)</button>
+        <button class="btn-3d btn-pink" id="btn-toggle-redeem" type="button">💖 ใช้คูปองนี้</button>
+        <button class="btn-3d btn-berry" id="btn-close-ticket" type="button">เก็บเข้ากระเป๋า</button>
+      </div>
+    </div>
+    <div class="screenshot-tap-hint" id="screenshot-tap-hint">แตะตรงไหนก็ได้เพื่อแสดงปุ่มกลับคืน 👆</div>
+  </div>
+
+  <!-- Modal ฉลองความรัก 100% -->
+  <div class="modal-backdrop" id="love-modal">
+    <div class="modal-box">
+      <div style="font-size:2.8rem; margin-bottom:4px;">👑🐷💕</div>
+      <div class="modal-title">ความรักเต็ม 100% แล้ว!</div>
+      <p style="font-size:0.92rem; color:var(--choco-text); line-height:1.5; margin-bottom:14px;">
+        ขอบคุณนะงับ <strong id="love-modal-name">คุณหมูเบวว</strong> ที่ดูแลน้องหมูจนเต็มหลอด เค้ารักเธอมากๆ เลยน้าา 💖
+      </p>
+      <button class="btn-3d btn-berry" id="btn-close-love" type="button" style="width:100%; padding:10px;">รับกอดอุ่นๆ 🫂</button>
+    </div>
+  </div>
+
+  <!-- Modal ยืนยันรีเซ็ตสิทธิ์สุ่ม -->
+  <div class="modal-backdrop" id="confirm-reset-modal">
+    <div class="modal-box">
+      <div style="font-size:2.2rem; margin-bottom:4px;">🛠️🐷</div>
+      <div class="modal-title">รีเซ็ตสิทธิ์สุ่มสำหรับทดสอบ?</div>
+      <p style="font-size:0.86rem; color:var(--choco-light); margin-bottom:16px;">
+        ระบบจะปลดล็อก Cooldown 14 วันให้หมุนได้ทันที (ประวัติคูปองเก่าจะยังอยู่ครบงับ)
+      </p>
+      <div class="modal-actions">
+        <button class="btn-3d btn-pink" id="btn-cancel-reset-spin" type="button" style="flex:1; padding:10px;">ยกเลิก</button>
+        <button class="btn-3d btn-berry" id="btn-confirm-reset-spin" type="button" style="flex:1; padding:10px;">รีเซ็ตเลย</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    /* ================= สถานะหลัก ================= */
+    const state = {
+      partnerName: 'คุณหมูเบวว',
+      love: 20,
+      celebrated: false,
+      isPout: false,
+      soundOn: true,
+      quizIdx: 0,
+      runawayCount: 0
+    };
+
+    /* ================= คำอ้อน 16 ประโยค ================= */
+    const sweetQuotes = [
+      (n) => `อู๊ดๆ~ ${n} หิวหรือยัง เค้าพร้อมพาไปกินของอร่อยแล้วนะงับ 🍰`,
+      (n) => `${n} เหนื่อยมั้ยวันนี้ มานอนซบไหล่น้องหมูหน่อยสิ 💕`,
+      (n) => `รัก${n}มากกว่าหมูกระทะอีกนะ รู้ยังงับ 🥓💖`,
+      (n) => `คิดถึง${n}จนพุงน้องหมูจะแตกแล้วอู๊ดๆ~ 🐷`,
+      (n) => `${n}ยิ้มหน่อยสิ พอ${n}ยิ้มแล้วโลกสดใสขึ้นตั้งเยอะเลย ☀️`,
+      (n) => `อย่าลืมดื่มน้ำนะ${n} เค้าเป็นห่วงมากๆ เลยน้า 💧`,
+      (n) => `ขอจุ๊บแก้ม${n}ทีนึงได้มั้ยงับ ชาร์จพลังใจหน่อย 😘`,
+      (n) => `ต่อให้งอนแค่ไหน พอเห็นหน้า${n}ก็หายงอนทันทีเลย 🥺`,
+      (n) => `${n}เป็นคนน่ารักที่สุดในจักรวาลของน้องหมูเลยนะ 👑`,
+      (n) => `วันนี้เค้ากอด${n}แน่นๆ ได้มั้ย ไม่ยอมปล่อยเลยนะ 🫂`,
+      (n) => `ไม่ว่าจะวันไหน เค้าก็อยากอยู่ข้างๆ ${n}ไปนานๆ เลย 💕`,
+      (n) => `ถ้า${n}เป็นชานมไข่มุก เค้าคงติดหวานจนเลิกไม่ได้แล้วงับ 🧋`,
+      (n) => `อ้อนขนาดนี้แล้ว ${n}ตามใจเค้าหน่อยนะงับ นะๆ 🥺✨`,
+      (n) => `ขอบคุณ${n}ที่เป็นความสุขให้เค้าในทุกๆ วันเลยนะ 💖`,
+      (n) => `ถ้าเหงาก็ทักมานะ${n} เค้าสแตนด์บายรออ้อนเสมอ 24 ชม. 📱`,
+      (n) => `เค้าไม่เก่งคำหวาน แต่รัก${n}หมดใจเลยนะงับ 🐷❤️`
+    ];
+
+    const poutQuotes = [
+      (n) => `ฮึ่ม! ${n}ไม่สนใจเค้าเลย น้องหมูจะงอนแล้วนะ 🥺`,
+      (n) => `งอนตุ๊บป่องแล้วอู๊ดๆ~ มาง้อ${n}เดี๋ยวนี้เลย!`,
+      (n) => `ถ้า${n}ไม่มากอด ไม่คุยด้วย 5 วินาทีนะ! (3...2...1...คุยก็ได้งับ)`
+    ];
+
+    const quizQuestions = [
+      {
+        q: (n) => `${n} รักเค้ามั้ยงับ? 🥺`,
+        yes: 'รักที่สุดเลย 💖',
+        no: 'ไม่รัก 😜',
+        ok: (n) => `เย้! เค้าก็รัก${n}ที่สุดในโลกเลยงับ 🐷💕`
+      },
+      {
+        q: (n) => `วันนี้${n}หายงอนเค้าหรือยังงับ? 💕`,
+        yes: 'หายงอนแล้วงับ 🥰',
+        no: 'ยังงอนอยู่ 😤',
+        ok: (n) => `น่ารักที่สุดเลย${n}! มารับกอดปลอบใจกันน้า 🫂💖`
+      },
+      {
+        q: (n) => `${n}อยากไปกินของอร่อยด้วยกันมั้ย? 🍰`,
+        yes: 'ไปเลย เลี้ยงด้วยนะ 😆',
+        no: 'ไม่ไปหรอก 😝',
+        ok: (n) => `ดีล! เตรียมท้องไว้เลยนะ${n} เค้าพาไปจัดเต็มแน่นอน 🍰✨`
+      }
+    ];
+
+    const runawayLabels = ['กดไม่ได้หรอก 😜', 'แน่ใจเหรองับ?', 'มือลั่นป่าว 😆', 'กดปุ่มชมพูเถอะ', 'หนีดีกว่าา 💨'];
+
+    /* ================= Web Audio API (เสียงน่ารักไม่ต้องใช้ไฟล์นอก) ================= */
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!state.soundOn) return null;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!state.soundOn) return;
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'pop' || type === 'boing' || type === 'tick') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          if (type === 'pop') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(840, now + 0.08);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+            osc.start(now); osc.stop(now + 0.12);
+          } else if (type === 'boing') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(160, now + 0.12);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+            osc.start(now); osc.stop(now + 0.16);
+          } else {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(760, now);
+            osc.frequency.exponentialRampToValueAtTime(320, now + 0.035);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.045);
+            osc.start(now); osc.stop(now + 0.05);
+          }
+        } else if (type === 'sparkle') {
+          [523, 659, 784].forEach((freq, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq, now + i * 0.06);
+            g.gain.setValueAtTime(0.13, now + i * 0.06);
+            g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.06 + 0.22);
+            o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.24);
+          });
+        } else if (type === 'ssr') {
+          [523, 659, 784, 1046, 1318, 1568].forEach((freq, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + i * 0.075);
+            g.gain.setValueAtTime(0.14, now + i * 0.075);
+            g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.075 + 0.42);
+            o.start(now + i * 0.075); o.stop(now + i * 0.075 + 0.45);
+          });
+        }
+      } catch (e) {}
+    }
+
+    /* ================= เอฟเฟกต์ & Toast ================= */
+    function initFloaters() {
+      const box = $('floaters');
+      const items = ['🐷', '💕', '💗', '🌸', '✨', '💖'];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'floater';
+        el.textContent = items[i % items.length];
+        el.style.left = `${(i * 7.5 + Math.random() * 4) % 96}%`;
+        el.style.animationDuration = `${11 + Math.random() * 9}s`;
+        el.style.animationDelay = `${-Math.random() * 14}s`;
+        el.style.fontSize = `${1 + Math.random() * 0.7}rem`;
+        box.appendChild(el);
+      }
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    function spawnParticles(x, y, emojis = ['💖', '💕', '✨'], count = 8) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-particle';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = 60 + Math.random() * 85;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 20}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 60}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 920);
+      }
+    }
+
+    function fireworkHearts() {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 3;
+      spawnParticles(cx - 50, cy, ['💖', '🎉', '✨', '💕'], 10);
+      setTimeout(() => spawnParticles(cx + 50, cy + 20, ['💗', '⭐', '🐷', '👑'], 10), 180);
+    }
+
+    /* ================= หลอดความรัก ================= */
+    function addLove(amount) {
+      state.love = Math.min(100, state.love + amount);
+      $('love-fill').style.width = `${state.love}%`;
+      $('love-text').textContent = `${state.love}%`;
+      if (state.love >= 100) {
+        $('love-crown').classList.add('show');
+        if (!state.celebrated) {
+          state.celebrated = true;
+          $('love-modal-name').textContent = state.partnerName;
+          $('love-modal').classList.add('open');
+          playSound('ssr');
+          fireworkHearts();
+        }
+      }
+    }
+
+    /* ================= เสียง & ปิด Modal 100% ================= */
+    $('btn-close-love').addEventListener('click', () => {
+      playSound('pop');
+      $('love-modal').classList.remove('open');
+    });
+
+    $('btn-sound').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      $('btn-sound').textContent = state.soundOn ? '🔊 เสียง' : '🔇 ปิด';
+      if (state.soundOn) playSound('pop');
+    });
+
+    /* ================= แท็บสลับหน้า ================= */
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playSound('pop');
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const target = $(btn.dataset.tab);
+        if (target) target.classList.add('active');
+        if (btn.dataset.tab === 'tab-coupons') {
+          drawWheel();
+          updateCooldownUI();
+        }
+      });
+    });
+
+    /* ================= แท็บ 1: อ้อนน้องหมู ================= */
+    function setPoutMode(pout) {
+      state.isPout = pout;
+      $('eyes-normal').style.display = pout ? 'none' : 'inline';
+      $('eyes-pout').style.display = pout ? 'inline' : 'none';
+      $('mouth-normal').style.display = pout ? 'none' : 'inline';
+      $('mouth-pout').style.display = pout ? 'inline' : 'none';
+      $('pig-wrapper').classList.toggle('pout', pout);
+      $('btn-pout').textContent = pout ? '😊 หายงอนแล้ว' : '🥺 โหมดงอน';
+    }
+
+    function bouncePig() {
+      const w = $('pig-wrapper');
+      w.classList.remove('bounce');
+      void w.offsetWidth;
+      w.classList.add('bounce');
+      setTimeout(() => w.classList.remove('bounce'), 460);
+    }
+
+    function randomSweetQuote() {
+      return sweetQuotes[Math.floor(Math.random() * sweetQuotes.length)](state.partnerName);
+    }
+
+    $('pig-stage').addEventListener('click', (e) => {
+      playSound('pop');
+      bouncePig();
+      if (state.isPout) {
+        $('speech-text').textContent = poutQuotes[Math.floor(Math.random() * poutQuotes.length)](state.partnerName);
+      } else {
+        $('speech-text').textContent = randomSweetQuote();
+      }
+      addLove(8);
+      spawnParticles(e.clientX || window.innerWidth / 2, e.clientY || 280, ['💖', '💕', '🐷', '✨'], 7);
+    });
+
+    $('btn-feed').addEventListener('click', (e) => {
+      playSound('sparkle');
+      setPoutMode(false);
+      const snacks = ['🍰', '🍓', '🍩', '🧋', '🧁'];
+      const snack = snacks[Math.floor(Math.random() * snacks.length)];
+      const fly = $('fly-snack');
+      fly.textContent = snack;
+      fly.classList.remove('go');
+      void fly.offsetWidth;
+      fly.classList.add('go');
+      bouncePig();
+      $('speech-text').textContent = `ง่ำๆ~ ${snack} อร่อยมากเลย${state.partnerName}! ขอบคุณนะงับ 🥰`;
+      addLove(12);
+      const r = e.currentTarget.getBoundingClientRect();
+      spawnParticles(r.left + r.width / 2, r.top, [snack, '💖', '✨'], 6);
+    });
+
+    $('btn-hug').addEventListener('click', (e) => {
+      playSound('sparkle');
+      setPoutMode(false);
+      bouncePig();
+      $('speech-text').textContent = `กอดแน่นๆ เลยนะ${state.partnerName} อุ่นจังเลยงับ 🫂💕`;
+      addLove(15);
+      const r = e.currentTarget.getBoundingClientRect();
+      spawnParticles(r.left + r.width / 2, r.top, ['🫂', '💗', '💖'], 7);
+    });
+
+    $('btn-kiss').addEventListener('click', (e) => {
+      playSound('pop');
+      setPoutMode(false);
+      bouncePig();
+      $('speech-text').textContent = `เขินจนแก้มแดงหมดแล้ว${state.partnerName} จุ๊บกลับทีนึง 😘💕`;
+      addLove(12);
+      const r = e.currentTarget.getBoundingClientRect();
+      spawnParticles(r.left + r.width / 2, r.top, ['💋', '💖', '✨'], 7);
+    });
+
+    $('btn-pout').addEventListener('click', () => {
+      const next = !state.isPout;
+      setPoutMode(next);
+      playSound(next ? 'boing' : 'sparkle');
+      if (next) {
+        $('speech-text').textContent = poutQuotes[Math.floor(Math.random() * poutQuotes.length)](state.partnerName);
+      } else {
+        $('speech-text').textContent = `ง้อสำเร็จแล้ว~ หายงอนแล้วนะ${state.partnerName} 💕`;
+        addLove(10);
+      }
+    });
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกคำอ้อนแล้ว ส่งให้แฟนได้เลยงับ 📋💕');
+      } catch (e) {
+        showToast('คัดลอกไม่สำเร็จ ลองคลุมข้อความแล้วกดคัดลอกนะงับ');
+      }
+      ta.remove();
+    }
+
+    $('btn-copy-quote').addEventListener('click', () => {
+      const text = $('speech-text').textContent;
+      playSound('pop');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('คัดลอกคำอ้อนแล้ว ส่งให้แฟนได้เลยงับ 📋💕'))
+          .catch(() => copyTextFallback(text));
+      } else {
+        copyTextFallback(text);
+      }
+    });
+
+    /* ================= แท็บ 2: ถามวัดใจ ================= */
+    function renderQuizQuestion() {
+      const item = quizQuestions[state.quizIdx];
+      $('quiz-question').textContent = item.q(state.partnerName);
+      $('btn-quiz-yes').textContent = item.yes;
+      const noBtn = $('btn-quiz-no');
+      noBtn.textContent = item.no;
+      noBtn.classList.remove('runaway');
+      noBtn.style.left = '';
+      noBtn.style.top = '';
+      $('quiz-result').classList.remove('show');
+      state.runawayCount = 0;
+    }
+
+    document.querySelectorAll('.quiz-select-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playSound('pop');
+        document.querySelectorAll('.quiz-select-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.quizIdx = Number(btn.dataset.q);
+        renderQuizQuestion();
+      });
+    });
+
+    function moveNoButton() {
+      const arena = $('quiz-arena');
+      const btn = $('btn-quiz-no');
+      btn.classList.add('runaway');
+      const maxX = Math.max(8, arena.clientWidth - btn.offsetWidth - 10);
+      const maxY = Math.max(8, arena.clientHeight - btn.offsetHeight - 10);
+      const rx = 8 + Math.random() * maxX;
+      const ry = 8 + Math.random() * maxY;
+      btn.style.left = `${rx}px`;
+      btn.style.top = `${ry}px`;
+      btn.textContent = runawayLabels[state.runawayCount % runawayLabels.length];
+      state.runawayCount += 1;
+      playSound('boing');
+    }
+
+    $('btn-quiz-no').addEventListener('mouseenter', moveNoButton);
+    $('btn-quiz-no').addEventListener('touchstart', (e) => { e.preventDefault(); moveNoButton(); }, { passive: false });
+    $('btn-quiz-no').addEventListener('click', (e) => { e.preventDefault(); moveNoButton(); });
+
+    $('btn-quiz-yes').addEventListener('click', () => {
+      const item = quizQuestions[state.quizIdx];
+      $('quiz-result').textContent = item.ok(state.partnerName);
+      $('quiz-result').classList.add('show');
+      playSound('ssr');
+      addLove(20);
+      fireworkHearts();
+    });
+
+    /* ================= แท็บ 3: วงล้อสุ่มคูปองอ้อน (Cooldown 14 วัน + ตั๋ว PNG) ================= */
+    const COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000;
+    const WHEEL_STORAGE_KEY = 'pig_gacha_state_v1';
+
+    const couponData = [
+      {
+        id: 'pamper_day',
+        title: 'คูปองตามใจ 1 วัน',
+        shortLabel: 'ตามใจ 1 วัน',
+        tier: 'SSR',
+        tierLabel: 'ตำนาน / หายากสุดๆ',
+        chance: 3,
+        stars: '★★★★★',
+        icon: '👑',
+        sliceColor: '#FFE599',
+        detail: 'แฟนจะตามใจทุกอย่างเลย 1 วันเต็มๆ ไม่เถียง ไม่งอน พร้อมเป็นทาสรับใช้สุดน่ารัก!',
+        conditions: 'กรุณาส่งรูปแคปนี้แจ้งล่วงหน้า 1 วัน ห้ามสั่งเรื่องที่เกินกำลังหรือผิดกฎหมายนะงับ 💕',
+        validityDays: 60
+      },
+      {
+        id: 'road_trip',
+        title: 'คูปองขับรถพาเที่ยวเล่น',
+        shortLabel: 'พาเที่ยวเล่น',
+        tier: 'SR',
+        tierLabel: 'หายากมาก',
+        chance: 10,
+        stars: '★★★★',
+        icon: '🚗',
+        sliceColor: '#E0C3FC',
+        detail: 'พร้อมเป็นสารถีส่วนตัว พาขับรถเที่ยวเล่น ชมวิว แวะคาเฟ่หรือที่ไหนก็ได้ตามใจเลือก!',
+        conditions: 'เลือกจุดหมายที่ขับไปกลับได้ใน 1 วัน เตรียมเพลย์ลิสต์เพลงโปรดมาเปิดในรถได้เลยนะงับ',
+        validityDays: 45
+      },
+      {
+        id: 'no_pout',
+        title: 'คูปองหายงอนทันที',
+        shortLabel: 'หายงอนทันที',
+        tier: 'R',
+        tierLabel: 'พิเศษ',
+        chance: 15,
+        stars: '★★★',
+        icon: '🥺',
+        sliceColor: '#FFD1BA',
+        detail: 'กดใช้ปุ๊บ สลายอาการงอนและหน้าบึ้งเป็นศูนย์ทันที! เปลี่ยนเป็นโหมดกอดอุ่นๆ แทน',
+        conditions: 'ใช้ได้ 1 ครั้งต่อใบ หลังใช้แล้วต้องจุ๊บหรือกอดกันยืนยันสิทธิ์ 10 วินาทีงับ',
+        validityDays: 60
+      },
+      {
+        id: 'treat_food',
+        title: 'คูปองเลี้ยงของอร่อย',
+        shortLabel: 'เลี้ยงของอร่อย',
+        tier: 'R',
+        tierLabel: 'พิเศษ',
+        chance: 17,
+        stars: '★★★',
+        icon: '🍰',
+        sliceColor: '#C8F4DE',
+        detail: 'มื้อนี้หรือของหวานร้านโปรด เค้าเปย์ให้เองงับ! ชานม เค้ก หมูกระทะ เลือกได้เลย',
+        conditions: 'ใช้ได้ 1 มื้อ (ไม่รวมเหมาทั้งร้านนะงับ 😆) แคปหน้าจอแล้วยื่นตอนสั่งได้เลย',
+        validityDays: 30
+      },
+      {
+        id: 'play_game',
+        title: 'คูปองเล่นเกม',
+        shortLabel: 'เล่นเกมด้วยกัน',
+        tier: 'N',
+        tierLabel: 'น่ารัก',
+        chance: 25,
+        stars: '★★',
+        icon: '🎮',
+        sliceColor: '#CDE7FF',
+        detail: 'ชวนเล่นเกมด้วยกันแบบจัดเต็ม! จะแพ้ จะชนะ หรือจะคอยฮีลให้ เค้าก็ยอมทั้งนั้นงับ',
+        conditions: 'เลือกเกมที่เล่นด้วยกันได้ 1-2 ชั่วโมง ห้ามหัวร้อนใส่กันเด็ดขาดนะงับ',
+        validityDays: 30
+      },
+      {
+        id: 'unlimited_hug',
+        title: 'คูปองกอดฟรีไม่อั้น',
+        shortLabel: 'กอดฟรีไม่อั้น',
+        tier: 'N',
+        tierLabel: 'น่ารัก',
+        chance: 30,
+        stars: '★★',
+        icon: '🫂',
+        sliceColor: '#FFC4D6',
+        detail: 'รับสิทธิ์กอดแน่นๆ เติมพลังใจได้ไม่จำกัดตลอดทั้งวัน! นุ่มนิ่ม อบอุ่นกว่าน้องหมูแน่นอน',
+        conditions: 'ใช้สิทธิ์ได้ทันทีที่เจอกัน อ้าแขนรอได้เลย ไม่จำกัดรอบในวันนั้นงับ',
+        validityDays: 30
+      }
+    ];
+
+    const wheelState = {
+      currentAngle: 0,
+      isSpinning: false,
+      lastSpinAt: 0,
+      history: [],
+      activeTicketSerial: null,
+      cooldownInterval: null
+    };
+
+    function loadGachaState() {
+      try {
+        const raw = localStorage.getItem(WHEEL_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.lastSpinAt === 'number') wheelState.lastSpinAt = parsed.lastSpinAt;
+        if (Array.isArray(parsed.history)) wheelState.history = parsed.history;
+      } catch (e) {
+        wheelState.lastSpinAt = 0;
+        wheelState.history = [];
+      }
+    }
+
+    function saveGachaState() {
+      try {
+        localStorage.setItem(WHEEL_STORAGE_KEY, JSON.stringify({
+          lastSpinAt: wheelState.lastSpinAt,
+          history: wheelState.history
+        }));
+      } catch (e) {}
+    }
+
+    function formatThaiDateTime(ts) {
+      try {
+        const d = new Date(ts);
+        return `${d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })} • ${d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', hour12: false })} น.`;
+      } catch (e) {
+        return '-';
+      }
+    }
+
+    function formatThaiDateOnly(ts) {
+      try {
+        return new Date(ts).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+      } catch (e) {
+        return '-';
+      }
+    }
+
+    function generateSerial(tier) {
+      return `PIG-${tier}-${Math.floor(1000 + Math.random() * 9000)}`;
+    }
+
+    function pickWeightedCouponIndex() {
+      const r = Math.random() * 100;
+      let acc = 0;
+      for (let i = 0; i < couponData.length; i++) {
+        acc += couponData[i].chance;
+        if (r <= acc) return i;
+      }
+      return couponData.length - 1;
+    }
+
+    function drawWheel(rotationRad = wheelState.currentAngle) {
+      const canvas = $('coupon-wheel-canvas');
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const size = 320;
+      if (canvas.width !== size * dpr || canvas.height !== size * dpr) {
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, size, size);
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerR = size / 2 - 4;
+      const wheelR = outerR - 12;
+      const sliceAngle = (Math.PI * 2) / couponData.length;
+
+      // ขอบวงล้อชมพูทอง
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      const rimGrad = ctx.createLinearGradient(0, 0, size, size);
+      rimGrad.addColorStop(0, '#FFB3C6');
+      rimGrad.addColorStop(0.5, '#FFE599');
+      rimGrad.addColorStop(1, '#FB6F92');
+      ctx.fillStyle = rimGrad;
+      ctx.fill();
+
+      // หลอดไฟรอบขอบ
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(a) * (outerR - 6), cy + Math.sin(a) * (outerR - 6), 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#FFF3C4';
+        ctx.fill();
+      }
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rotationRad - Math.PI / 2);
+
+      couponData.forEach((c, i) => {
+        const startA = i * sliceAngle;
+        const endA = startA + sliceAngle;
+        const midA = startA + sliceAngle / 2;
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, wheelR, startA, endA);
+        ctx.closePath();
+        ctx.fillStyle = c.sliceColor;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.rotate(midA + Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        ctx.font = '24px sans-serif';
+        ctx.fillText(c.icon, 0, -wheelR + 34);
+
+        ctx.fillStyle = '#5D4037';
+        ctx.font = '700 12px "Mali", "Noto Sans Thai", sans-serif';
+        ctx.fillText(c.shortLabel, 0, -wheelR + 60);
+
+        ctx.fillStyle = c.tier === 'SSR' ? '#B45309' : '#E84F68';
+        ctx.font = '700 10.5px "Mali", "Noto Sans Thai", sans-serif';
+        ctx.fillText(`${c.tier} • ${c.chance}%`, 0, -wheelR + 77);
+        ctx.restore();
+      });
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function triggerPointerTick() {
+      const ptr = $('wheel-pointer');
+      if (!ptr) return;
+      ptr.classList.remove('ticking');
+      void ptr.offsetWidth;
+      ptr.classList.add('ticking');
+      playSound('tick');
+    }
+
+    function spinWheel() {
+      if (wheelState.isSpinning) return;
+      if (wheelState.lastSpinAt && Date.now() - wheelState.lastSpinAt < COOLDOWN_MS) {
+        showToast('ยังติดคูลดาวน์อยู่นะงับ รออีกนิดนึง 💕');
+        return;
+      }
+
+      wheelState.isSpinning = true;
+      updateCooldownUI();
+      ensureAudio();
+
+      const winIdx = pickWeightedCouponIndex();
+      const sliceAngle = (Math.PI * 2) / couponData.length;
+      const jitter = ((Math.random() - 0.5) * 34) * (Math.PI / 180);
+      const targetSliceCenter = (winIdx + 0.5) * sliceAngle + jitter;
+      const targetNormalized = ((Math.PI * 2) - (targetSliceCenter % (Math.PI * 2))) % (Math.PI * 2);
+
+      const currentNormalized = ((wheelState.currentAngle % (Math.PI * 2)) + (Math.PI * 2)) % (Math.PI * 2);
+      let delta = targetNormalized - currentNormalized;
+      if (delta < 0) delta += Math.PI * 2;
+
+      const extraSpins = (6 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+      const startAngle = wheelState.currentAngle;
+      const endAngle = startAngle + extraSpins + delta;
+      const duration = 5000;
+      const startTime = performance.now();
+
+      const getSector = (angle) => Math.floor((((-angle) % (Math.PI * 2)) + (Math.PI * 2)) % (Math.PI * 2) / sliceAngle);
+      let lastSector = getSector(startAngle);
+
+      function step(ts) {
+        const t = Math.min(1, (ts - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 4.2);
+        wheelState.currentAngle = startAngle + (endAngle - startAngle) * eased;
+        drawWheel(wheelState.currentAngle);
+
+        const curSector = getSector(wheelState.currentAngle);
+        if (curSector !== lastSector) {
+          lastSector = curSector;
+          triggerPointerTick();
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          wheelState.isSpinning = false;
+          finishSpin(winIdx);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function finishSpin(winIdx) {
+      const c = couponData[winIdx];
+      const wonAt = Date.now();
+      const entry = {
+        serial: generateSerial(c.tier),
+        couponId: c.id,
+        wonAt,
+        expireAt: wonAt + c.validityDays * 24 * 60 * 60 * 1000,
+        used: false
+      };
+
+      wheelState.lastSpinAt = wonAt;
+      wheelState.history.unshift(entry);
+      saveGachaState();
+      renderWallet();
+      updateCooldownUI();
+
+      if (c.tier === 'SSR') {
+        playSound('ssr');
+        spawnParticles(window.innerWidth / 2, window.innerHeight / 3, ['👑', '⭐', '✨', '💖', '🎉'], 20);
+        fireworkHearts();
+      } else if (c.tier === 'SR') {
+        playSound('ssr');
+        fireworkHearts();
+      } else {
+        playSound('sparkle');
+        spawnParticles(window.innerWidth / 2, window.innerHeight / 2, ['💖', '💕', '✨', c.icon], 12);
+      }
+
+      addLove(c.tier === 'SSR' ? 25 : 15);
+      openTicketModal(entry);
+    }
+
+    function updateCooldownUI() {
+      const remaining = wheelState.lastSpinAt ? (wheelState.lastSpinAt + COOLDOWN_MS - Date.now()) : 0;
+      const onCooldown = remaining > 0;
+      const disabled = wheelState.isSpinning || onCooldown;
+
+      $('btn-spin-wheel').disabled = disabled;
+      $('wheel-center-btn').disabled = disabled;
+
+      if (wheelState.isSpinning) {
+        $('hub-emoji').textContent = '✨';
+        $('hub-text').textContent = 'กำลังสุ่ม';
+        $('btn-spin-wheel').textContent = '🎡 กำลังหมุนวงล้อ... ลุ้นๆ นะงับ!';
+        return;
+      }
+
+      if (onCooldown) {
+        $('hub-emoji').textContent = '🔒';
+        $('hub-text').textContent = 'รออีกนิด';
+        $('btn-spin-wheel').textContent = '⏳ ใช้สิทธิ์สุ่มรอบนี้แล้ว (รออีก 2 อาทิตย์)';
+        $('cooldown-card').classList.add('show');
+
+        const days = Math.floor(remaining / (24 * 60 * 60 * 1000));
+        const hours = Math.floor((remaining % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+        const mins = Math.floor((remaining % (60 * 60 * 1000)) / (60 * 1000));
+        const secs = Math.floor((remaining % (60 * 1000)) / 1000);
+        const pad = (n) => String(n).padStart(2, '0');
+
+        $('cooldown-timer').textContent = `อีก ${days} วัน ${pad(hours)} ชม. ${pad(mins)} นาที ${pad(secs)} วิ`;
+        $('cooldown-next-date').textContent = `สุ่มได้อีกครั้ง: ${formatThaiDateTime(wheelState.lastSpinAt + COOLDOWN_MS)}`;
+      } else {
+        $('hub-emoji').textContent = '🐷';
+        $('hub-text').textContent = 'หมุนเลย!';
+        $('btn-spin-wheel').textContent = '🎰 หมุนวงล้อสุ่มคูปองเลย!';
+        $('cooldown-card').classList.remove('show');
+      }
+    }
+
+    function startCooldownLoop() {
+      clearInterval(wheelState.cooldownInterval);
+      wheelState.cooldownInterval = setInterval(updateCooldownUI, 1000);
+    }
+
+    function renderRatesList() {
+      const list = $('rates-list');
+      list.innerHTML = '';
+      couponData.forEach((c) => {
+        const row = document.createElement('div');
+        row.className = 'rate-row';
+        row.innerHTML = `
+          <div class="rate-left">
+            <span class="tier-badge tier-${c.tier}">${c.tier}</span>
+            <span style="font-size:1.05rem;">${c.icon}</span>
+            <span class="rate-name">${c.title}</span>
+          </div>
+          <div class="rate-right">
+            <span style="color:#F59E0B; font-size:0.72rem;">${c.stars}</span>
+            <span class="rate-chance">${c.chance}%</span>
+          </div>`;
+        list.appendChild(row);
+      });
+    }
+
+    function renderWallet() {
+      const list = $('wallet-list');
+      $('wallet-count').textContent = `${wheelState.history.length} ใบ`;
+      if (wheelState.history.length === 0) {
+        list.innerHTML = '<div class="wallet-empty">ยังไม่มีคูปองในกระเป๋าเลย ลองหมุนวงล้อด้านบนดูสิงับ 🐷</div>';
+        return;
+      }
+
+      list.innerHTML = '';
+      wheelState.history.forEach((entry) => {
+        const c = couponData.find((x) => x.id === entry.couponId);
+        if (!c) return;
+        const item = document.createElement('div');
+        item.className = 'wallet-item';
+        item.innerHTML = `
+          <div class="wallet-item-top">
+            <div class="wallet-item-title"><span>${c.icon}</span><span>${c.title}</span></div>
+            <span class="tier-badge tier-${c.tier}">${c.tier}</span>
+          </div>
+          <div class="wallet-item-meta">
+            <span>${formatThaiDateTime(entry.wonAt)} • ${entry.serial}</span>
+            <span class="status-pill ${entry.used ? 'used' : 'ready'}">${entry.used ? 'ใช้แล้วงับ 🐷' : 'ยังไม่ได้ใช้'}</span>
+          </div>
+          <button class="wallet-open-btn" type="button">🎟️ เปิดดูตั๋ว / แคปหน้าจอ</button>`;
+        item.querySelector('.wallet-open-btn').addEventListener('click', () => {
+          playSound('pop');
+          openTicketModal(entry);
+        });
+        list.appendChild(item);
+      });
+    }
+
+    function populateTicketModal(entry) {
+      const c = couponData.find((x) => x.id === entry.couponId);
+      if (!c) return;
+
+      $('gift-ticket-card').className = `gift-ticket tier-bg-${c.tier} ${entry.used ? 'is-used' : ''}`;
+      $('ticket-for-text').textContent = `คูปองสำหรับ: ${state.partnerName} 💖`;
+      const pill = $('ticket-rarity-pill');
+      pill.className = `ticket-rarity-pill tier-${c.tier}`;
+      pill.textContent = `${c.icon} ${c.tier} • ${c.tierLabel} (โอกาสออก ${c.chance}%)`;
+      $('ticket-stars').textContent = c.stars;
+      $('ticket-mascot-emoji').textContent = c.icon;
+      $('ticket-title').textContent = c.title;
+      $('ticket-detail').textContent = c.detail;
+      $('ticket-conditions').textContent = c.conditions;
+      $('ticket-won-date').textContent = formatThaiDateTime(entry.wonAt);
+      $('ticket-expire-date').textContent = formatThaiDateOnly(entry.expireAt);
+      $('ticket-serial').textContent = entry.serial;
+      $('ticket-status').textContent = entry.used ? '💖 ใช้ไปแล้วนะงับ' : '✅ พร้อมใช้งาน';
+      $('btn-toggle-redeem').textContent = entry.used ? '↩️ ยกเลิกสถานะใช้แล้ว' : '💖 ใช้คูปองนี้';
+    }
+
+    function openTicketModal(entry) {
+      wheelState.activeTicketSerial = entry.serial;
+      populateTicketModal(entry);
+      $('ticket-modal').classList.remove('screenshot-mode');
+      $('ticket-modal').classList.add('open');
+    }
+
+    function closeTicketModal() {
+      playSound('pop');
+      $('ticket-modal').classList.remove('open', 'screenshot-mode');
+      $('screenshot-tap-hint').classList.remove('visible');
+    }
+
+    $('btn-screenshot-mode').addEventListener('click', (e) => {
+      e.stopPropagation();
+      playSound('pop');
+      $('ticket-modal').classList.add('screenshot-mode');
+      const hint = $('screenshot-tap-hint');
+      hint.classList.add('visible');
+      clearTimeout(hint._t);
+      hint._t = setTimeout(() => hint.classList.remove('visible'), 2500);
+    });
+
+    $('ticket-modal').addEventListener('click', () => {
+      if ($('ticket-modal').classList.contains('screenshot-mode')) {
+        $('ticket-modal').classList.remove('screenshot-mode');
+        $('screenshot-tap-hint').classList.remove('visible');
+        playSound('pop');
+      }
+    });
+
+    $('gift-ticket-card').addEventListener('click', (e) => {
+      if (!$('ticket-modal').classList.contains('screenshot-mode')) e.stopPropagation();
+    });
+
+    $('btn-toggle-redeem').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const entry = wheelState.history.find((h) => h.serial === wheelState.activeTicketSerial);
+      if (!entry) return;
+      entry.used = !entry.used;
+      saveGachaState();
+      populateTicketModal(entry);
+      renderWallet();
+      playSound(entry.used ? 'sparkle' : 'pop');
+      showToast(entry.used ? 'ประทับตรา "ใช้แล้วนะงับ 🐷" แล้ว!' : 'เปลี่ยนกลับเป็นพร้อมใช้งานแล้วงับ');
+    });
+
+    $('btn-close-ticket').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeTicketModal();
+    });
+
+    /* ตัดบรรทัดภาษาไทยบน Canvas อย่างสวยงาม */
+    function splitThaiTokens(text) {
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const seg = new Intl.Segmenter('th', { granularity: 'word' });
+        return Array.from(seg.segment(text), (s) => s.segment);
+      }
+      return Array.from(text);
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const tokens = splitThaiTokens(text);
+      let line = '';
+      let curY = y;
+      for (const tok of tokens) {
+        const testLine = line + tok;
+        if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+          ctx.fillText(line.trim(), x, curY);
+          line = tok.trimStart();
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line.trim()) ctx.fillText(line.trim(), x, curY);
+      return curY + lineHeight;
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function downloadTicketPNG() {
+      const entry = wheelState.history.find((h) => h.serial === wheelState.activeTicketSerial);
+      if (!entry) return;
+      const c = couponData.find((x) => x.id === entry.couponId);
+      if (!c) return;
+
+      const canvas = document.createElement('canvas');
+      const W = 900, H = 1320;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const fontFamily = '"Mali", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif';
+
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#FFF0F5');
+      bg.addColorStop(1, c.sliceColor);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      drawRoundRect(ctx, 56, 56, W - 112, H - 112, 48);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = c.tier === 'SSR' ? '#F59E0B' : '#FF8FAB';
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E84F68';
+      ctx.font = `700 42px ${fontFamily}`;
+      ctx.fillText('🎉 ยินดีด้วยนะงับ!', W / 2, 146);
+
+      ctx.fillStyle = '#5D4037';
+      ctx.font = `600 32px ${fontFamily}`;
+      ctx.fillText(`คูปองสำหรับ: ${state.partnerName} 💖`, W / 2, 204);
+
+      drawRoundRect(ctx, 160, 238, W - 320, 62, 31);
+      ctx.fillStyle = c.tier === 'SSR' ? '#F59E0B' : '#FB6F92';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `700 26px ${fontFamily}`;
+      ctx.fillText(`${c.icon} ${c.tier} • ${c.tierLabel} (${c.chance}%)`, W / 2, 279);
+
+      ctx.fillStyle = '#F59E0B';
+      ctx.font = '700 38px sans-serif';
+      ctx.fillText(c.stars, W / 2, 354);
+
+      ctx.font = '120px sans-serif';
+      ctx.fillText(`🐷${c.icon}`, W / 2, 492);
+
+      ctx.fillStyle = '#E84F68';
+      ctx.font = `700 48px ${fontFamily}`;
+      ctx.fillText(c.title, W / 2, 586);
+
+      ctx.setLineDash([14, 10]);
+      ctx.strokeStyle = '#FF8FAB';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(110, 630);
+      ctx.lineTo(W - 110, 630);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      drawRoundRect(ctx, 96, 666, W - 192, 460, 28);
+      ctx.fillStyle = '#FFF9FA';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#FFD1DC';
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#5D4037';
+      ctx.font = `600 25px ${fontFamily}`;
+      let y = 720;
+      y = wrapCanvasText(ctx, `✨ รายละเอียด: ${c.detail}`, 132, y, W - 264, 38) + 12;
+      y = wrapCanvasText(ctx, `📝 เงื่อนไข: ${c.conditions}`, 132, y, W - 264, 38) + 16;
+      ctx.fillText(`📅 วันที่สุ่มได้: ${formatThaiDateTime(entry.wonAt)}`, 132, y); y += 44;
+      ctx.fillText(`⏳ ใช้ได้ถึง: ${formatThaiDateOnly(entry.expireAt)}`, 132, y); y += 44;
+      ctx.fillText(`🔢 รหัสคูปอง: ${entry.serial}`, 132, y); y += 44;
+      ctx.fillStyle = entry.used ? '#E84F68' : '#166534';
+      ctx.fillText(`🏷️ สถานะ: ${entry.used ? 'ใช้ไปแล้วนะงับ 🐷' : 'พร้อมใช้งาน'}`, 132, y);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E84F68';
+      ctx.font = `700 26px ${fontFamily}`;
+      ctx.fillText('📸 ส่งรูปนี้ให้แฟนเพื่อรับสิทธิ์นะงับ 🐷💕', W / 2, 1190);
+
+      const link = document.createElement('a');
+      link.download = `piggy-coupon-${entry.serial}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      playSound('sparkle');
+      showToast('บันทึกรูปคูปอง (PNG) เรียบร้อยแล้วงับ! 💾');
+    }
+
+    $('btn-download-png').addEventListener('click', (e) => {
+      e.stopPropagation();
+      downloadTicketPNG();
+    });
+
+    $('btn-spin-wheel').addEventListener('click', spinWheel);
+    $('wheel-center-btn').addEventListener('click', spinWheel);
+
+    $('btn-open-latest').addEventListener('click', () => {
+      if (wheelState.history.length > 0) {
+        playSound('pop');
+        openTicketModal(wheelState.history[0]);
+      }
+    });
+
+    $('btn-dev-reset-spin').addEventListener('click', () => {
+      playSound('pop');
+      $('confirm-reset-modal').classList.add('open');
+    });
+
+    $('btn-cancel-reset-spin').addEventListener('click', () => {
+      playSound('pop');
+      $('confirm-reset-modal').classList.remove('open');
+    });
+
+    $('btn-confirm-reset-spin').addEventListener('click', () => {
+      wheelState.lastSpinAt = 0;
+      saveGachaState();
+      updateCooldownUI();
+      $('confirm-reset-modal').classList.remove('open');
+      playSound('sparkle');
+      showToast('ปลดล็อกสิทธิ์สุ่มวงล้อสำหรับทดสอบแล้วงับ! 🎰');
+    });
+
+    /* ================= เริ่มต้นระบบ ================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      initFloaters();
+      loadGachaState();
+      renderRatesList();
+      renderWallet();
+      drawWheel();
+      updateCooldownUI();
+      startCooldownLoop();
+      renderQuizQuestion();
+    });
+  </script>
+</body>
+</html>
